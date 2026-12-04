@@ -112,7 +112,6 @@ export const db = {
     id: String(i + 1),
     title,
     author,
-    isbn: null,
     genre,
     published: year,
   })),
