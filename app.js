@@ -2,7 +2,7 @@ import { ApolloServer } from "@apollo/server";
 import { startStandaloneServer } from "@apollo/server/standalone";
 import { typeDefs, resolvers } from "./books/index.js";
 
-const serer = new ApolloServer({
+const server = new ApolloServer({
   typeDefs,
   resolvers,
 });

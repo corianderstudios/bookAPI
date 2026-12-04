@@ -11,7 +11,7 @@ export const getBook = (id) => {
 
 export const listBooks = () => {
   try {
-    const res = listBooks();
+    const res = listItems();
     return res;
   } catch (error) {
     return error;

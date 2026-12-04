@@ -1,6 +1,6 @@
 import db from "../../db/db.js";
 
-export const getBook = (id) => {
+export const getItem = (id) => {
   try {
     const book = db?.books?.filter((book) => book?.id === parseInt(id))[0];
     return book;
@@ -10,7 +10,7 @@ export const getBook = (id) => {
   }
 };
 
-export const listBooks = () => {
+export const listItems = () => {
   try {
     return db?.books;
   } catch (error) {
@@ -19,7 +19,7 @@ export const listBooks = () => {
   }
 };
 
-export const editBook = (id, data) => {
+export const editItem = (id, data) => {
   try {
     const index = db.books.findIndex((book) => book.id === parseInt(id));
 
@@ -46,7 +46,7 @@ export const addItem = (data) => {
   }
 };
 
-export const deleteBook = (id) => {
+export const deleteItem = (id) => {
   try {
     const index = db.books.findIndex((book) => book.id === parseInt(id));
     if (index === -1) throw new Error("Book not found");

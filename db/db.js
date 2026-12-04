@@ -115,3 +115,5 @@ export const db = raw.map(([title, author, year, genre], i) => ({
   genre,
   published: year,
 }));
+
+export default db;
