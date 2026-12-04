@@ -1,8 +1,8 @@
-import { editBook, addBook, deleteBook } from "../models/books.models.js";
+import { editItem, addItem, deleteItem } from "../models/books.models.js";
 
 export const addBook = (bookToAdd) => {
   try {
-    const res = addBook(bookToAdd);
+    const res = addItem(bookToAdd);
     return res;
   } catch (error) {
     return error;
@@ -11,7 +11,7 @@ export const addBook = (bookToAdd) => {
 
 export const editBook = (bookToEdit) => {
   try {
-    const res = editBook(bookToEdit);
+    const res = editItem(bookToEdit);
     return res;
   } catch (error) {
     return error;
@@ -20,7 +20,7 @@ export const editBook = (bookToEdit) => {
 
 export const deleteBook = (id) => {
   try {
-    const res = deleteBook(id);
+    const res = deleteItem(id);
     return res;
   } catch (error) {
     return error;

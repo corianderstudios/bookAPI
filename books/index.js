@@ -1,33 +1,33 @@
 import { addBook, editBook, deleteBook } from "./mutations/books.mutations.js";
-import { listBooks, getBooks } from "./queries/books.queries.js";
+import { getBook, listBooks } from "./queries/books.queries.js";
 
 export const typeDefs = `#grpahql
 #OBJECTS TYPES
 #This 'Book' type defines the queryable ields or every book in or data source.
 type Book {
     id: ID!
-    title: STRING!
-    author: STRING!
-    isbn: STRING
-    genre: STRING
-    published: Date
+    title: String!
+    author: String!
+    isbn: String
+    genre: String
+    published: String
 }
 #INPUT TYPES
-type BookToEdit {
+input BookToEdit {
     id: ID!
-    title: STRING!
-    author: STRING!
-    isbn: STRING
-    genre: STRING
-    published: Date
+    title: String!
+    author: String!
+    isbn: String
+    genre: String
+    published: String
 }
 
-type BooktoAdd {
-    title: STRING!
-    author: STRING!
-    isbn: STRING
-    genre: STRING
-    published: Date
+input BooktoAdd {
+    title: String!
+    author: String!
+    isbn: String
+    genre: String
+    published: String
 }
 
 #QUERY TYPES
@@ -49,8 +49,8 @@ export const resolvers = {
     book: (_, { id }) => getBook(id),
   },
   Mutation: {
-    addBook: (_, { bookToAdd }) => addBook(petToAdd),
-    editBook: (_, { bookToEdit }) => editBook(petToEdit),
+    addBook: (_, { bookToAdd }) => addBook(bookToAdd),
+    editBook: (_, { bookToEdit }) => editBook(bookToEdit),
     deleteBook: (_, { id }) => deleteBook(id),
   },
 };
