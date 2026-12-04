@@ -49,8 +49,8 @@ export const resolvers = {
     book: (_, { id }) => getBook(id),
   },
   Mutation: {
-    addBook: (_, { BooktoAdd }) => addItem(bookToAdd),
-    editBook: (_, { BookToEdit }) => editItem(bookToEdit),
-    deleteBook: (_, { id }) => deleteItem(id),
+    addBook: (_, { bookToAdd }) => addBook(bookToAdd),
+    editBook: (_, { bookToEdit }) => editBook(bookToEdit),
+    deleteBook: (_, { id }) => deleteBook(id),
   },
 };

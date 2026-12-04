@@ -107,13 +107,15 @@ const raw = [
   ["Shōgun", "James Clavell", 1975, "Historical Fiction"],
 ];
 
-export const db = raw.map(([title, author, year, genre], i) => ({
-  id: String(i + 1),
-  title,
-  author,
-  isbn: null,
-  genre,
-  published: year,
-}));
+export const db = {
+  books: raw.map(([title, author, year, genre], i) => ({
+    id: String(i + 1),
+    title,
+    author,
+    isbn: null,
+    genre,
+    published: year,
+  })),
+};
 
 export default db;
