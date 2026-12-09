@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ADD_BOOK, GET_BOOKS } from "../gql-utils";
 
 import BookForm from "./BookForm";
+import StatusBanner from "./StatusBanner";
 
 export default function BookManger() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -42,6 +43,9 @@ export default function BookManger() {
       {/* <BookSearch value={searchTerm} onChange={setSearchTerm} /> */}
       <BookForm handleAddBook={handleAddBook} />
       {/* <BookList searchTerm={searchTerm} /> */}
+
+      {error && <StatusBanner status={error} message="An error has occured" />}
+      {error && <StatusBanner status={loading} message="Loading..." />}
     </main>
   );
 }
