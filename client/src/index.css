@@ -39,3 +39,17 @@ main {
 .form-row label {
   width: 100px;
 }
+
+.banner {
+  width: 300px;
+  height: 50px;
+  color: white;
+}
+
+.banner-error {
+  background-color: red;
+}
+
+.banner-loading {
+  background-color: lightblue;
+}

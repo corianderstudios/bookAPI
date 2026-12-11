@@ -1,4 +1,4 @@
-import { useQuery } from "@apollo/client/react";
+import { useQuery, useMutation } from "@apollo/client/react";
 import { useState } from "react";
 
 import { ADD_BOOK, GET_BOOKS } from "../gql-utils";
@@ -16,11 +16,15 @@ export default function BookManger() {
     title: "",
   });
   const { loading, error, data } = useQuery(GET_BOOKS);
-  const [addBook, { loading, error }] = useMutation(ADD_BOOK, {
-    refetchQueries: ["GetBooks"],
-  });
+  const [addBook, { loading: addingBook, error: addError }] = useMutation(
+    ADD_BOOK,
+    {
+      refetchQueries: ["GetBooks"],
+    },
+  );
 
   const handleAddBook = ({ title, author, published, genre }) => {
+    console.log({ title, author, published, genre });
     addBook({
       variables: {
         bookToAdd: {
@@ -33,10 +37,7 @@ export default function BookManger() {
     });
   };
 
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>Error : {error.message}</p>;
-
-  console.log(data.books);
+  //   console.log(data.books);
 
   return (
     <main>
@@ -45,7 +46,7 @@ export default function BookManger() {
       {/* <BookList searchTerm={searchTerm} /> */}
 
       {error && <StatusBanner status={error} message="An error has occured" />}
-      {error && <StatusBanner status={loading} message="Loading..." />}
+      {loading && <StatusBanner status={loading} message="Loading..." />}
     </main>
   );
 }
