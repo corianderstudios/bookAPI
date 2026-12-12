@@ -4,6 +4,7 @@ import { useState } from "react";
 import { GET_BOOKS } from "../gql-utils";
 
 import BookForm from "./BookForm";
+import BookList from "./BookList";
 
 export default function BookManger() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -18,7 +19,7 @@ export default function BookManger() {
     <main>
       {/* <BookSearch value={searchTerm} onChange={setSearchTerm} /> */}
       <BookForm />
-      {/* <BookList searchTerm={searchTerm} /> */}
+      <BookList searchTerm={searchTerm} bookData={data.books} />
     </main>
   );
 }

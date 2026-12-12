@@ -13,12 +13,26 @@ p {
   margin: 0;
 }
 
-main {
-  display: grid;
-  grid-template-columns: auto auto auto;
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 8px;
 }
 
-form {
-  display: flex;
-  flex-direction: column;
+table {
+  border-collapse: collapse;
+  text-align: left;
+  width: 100%;
+}
+thead th {
+  color: #334155;
+  font-weight: 600;
+  padding: 8px 10px;
+  position: sticky;
+  top: 0;
+}
+
+td {
+  padding: 8px 10px;
+  color: #475569;
 }
